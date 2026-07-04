@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate your loan EMI, total interest, and total payment with this premium interactive EMI Calculator featuring a modern glassmorphic UI, real-time doughnut chart, and amortization schedule.">
+    <title>Premium Interactive EMI Calculator</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glow elements for glassmorphic depth -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="badge">
+                <span class="badge-icon"><i class="fa-solid fa-circle-dollar-to-slot"></i></span>
+                <span class="badge-text">Smart Financial Planner</span>
+            </div>
+            <h1>Interactive EMI Calculator</h1>
+            <p class="subtitle">Estimate your monthly installments, visualize the interest breakdown, and review your yearly amortization schedule instantly.</p>
+        </header>
+        <!-- Main Workspace -->
+        <main class="calculator-layout">
+            <!-- Left Panel: Inputs -->
+            <section class="panel panel-inputs card-glass">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-sliders-h icon-gradient"></i> Loan Details</h2>
+                    <button id="btn-reset" class="btn-icon-text" title="Reset all inputs"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+                <form id="emi-form" class="emi-form" novalidate>
+                    <!-- Input 1: Loan Amount -->
+                    <div class="form-group" id="group-amount">
+                        <div class="form-label-row">
+                            <label for="input-amount">Loan Amount (₹)</label>
+                            <div class="input-wrapper-inner">
+                                <span class="prefix">₹</span>
+                                <input type="number" id="input-amount" min="10000" max="10000000" value="1000000" step="10000" aria-label="Loan Amount">
+                            </div>
+                        </div>
+                        <div class="slider-wrapper">
+                            <input type="range" id="slider-amount" min="10000" max="10000000" value="1000000" step="10000" aria-label="Loan Amount Slider">
+                            <div class="slider-bounds">
+                                <span>₹10K</span>
+                                <span>₹1Cr</span>
+                            </div>
+                        </div>
+                        <span class="error-msg" id="error-amount">Please enter a value between ₹10,000 and ₹100,000,000</span>
+                    </div>
+                    <!-- Input 2: Interest Rate -->
+                    <div class="form-group" id="group-interest">
+                        <div class="form-label-row">
+                            <label for="input-interest">Annual Interest Rate (%)</label>
+                            <div class="input-wrapper-inner">
+                                <input type="number" id="input-interest" min="1" max="30" value="8.5" step="0.1" aria-label="Interest Rate">
+                                <span class="suffix">%</span>
+                            </div>
+                        </div>
+                        <div class="slider-wrapper">
+                            <input type="range" id="slider-interest" min="1" max="30" value="8.5" step="0.1" aria-label="Interest Rate Slider">
+                            <div class="slider-bounds">
+                                <span>1%</span>
+                                <span>30%</span>
+                            </div>
+                        </div>
+                        <span class="error-msg" id="error-interest">Please enter an interest rate between 1% and 30%</span>
+                    </div>
+                    <!-- Input 3: Tenure -->
+                    <div class="form-group" id="group-tenure">
+                        <div class="form-label-row">
+                            <label for="input-tenure">Loan Tenure (Years)</label>
+                            <div class="input-wrapper-inner">
+                                <input type="number" id="input-tenure" min="1" max="40" value="20" step="1" aria-label="Loan Tenure">
+                                <span class="suffix">Yr</span>
+                            </div>
+                        </div>
+                        <div class="slider-wrapper">
+                            <input type="range" id="slider-tenure" min="1" max="40" value="20" step="1" aria-label="Loan Tenure Slider">
+                            <div class="slider-bounds">
+                                <span>1 Yr</span>
+                                <span>40 Yrs</span>
+                            </div>
+                        </div>
+                        <span class="error-msg" id="error-tenure">Please enter a tenure between 1 and 40 years</span>
+                    </div>
+                </form>
+            </section>
+            <!-- Right Panel: Results & Chart -->
+            <section class="panel panel-results card-glass">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-chart-pie icon-gradient"></i> Calculation Summary</h2>
+                </div>
+                <!-- Main Metrics Grid -->
+                <div class="metrics-grid">
+                    <!-- Metric Card 1: Monthly EMI -->
+                    <div class="metric-card card-glow-indigo">
+                        <span class="metric-title">Monthly EMI</span>
+                        <div class="metric-value" id="val-emi">₹0</div>
+                        <div class="metric-trend"><i class="fa-regular fa-calendar-check"></i> Paid every month</div>
+                    </div>
+                    <!-- Metric Card 2: Total Interest -->
+                    <div class="metric-card card-glow-purple">
+                        <span class="metric-title">Total Interest Payable</span>
+                        <div class="metric-value" id="val-interest">₹0</div>
+                        <div class="metric-trend"><i class="fa-solid fa-percent"></i> Cost of borrowing</div>
+                    </div>
+                    <!-- Metric Card 3: Total Payment -->
+                    <div class="metric-card card-glow-pink">
+                        <span class="metric-title">Total Payment</span>
+                        <div class="metric-value" id="val-total">₹0</div>
+                        <div class="metric-trend"><i class="fa-solid fa-wallet"></i> Principal + Interest</div>
+                    </div>
+                </div>
+                <!-- Visualization Breakdown -->
+                <div class="visualization-container">
+                    <div class="chart-wrapper">
+                        <canvas id="emi-chart"></canvas>
+                        <!-- Center label for chart -->
+                        <div class="chart-center-label">
+                            <span class="lbl-top">Interest Ratio</span>
+                            <span id="lbl-ratio-val" class="lbl-bottom">0%</span>
+                        </div>
+                    </div>
+                    <!-- Custom legend details -->
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot dot-principal"></div>
+                            <div class="legend-details">
+                                <span class="legend-name">Principal Amount</span>
+                                <span id="legend-val-principal" class="legend-val">₹0</span>
+                            </div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot dot-interest"></div>
+                            <div class="legend-details">
+                                <span class="legend-name">Total Interest</span>
+                                <span id="legend-val-interest" class="legend-val">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Amortization Section -->
+        <section class="amortization-section card-glass">
+            <button class="accordion-trigger" id="amortization-trigger" aria-expanded="false" aria-controls="amortization-content">
+                <span class="trigger-title">
+                    <i class="fa-solid fa-table-list icon-gradient"></i> Yearly Amortization Schedule
+                </span>
+                <span class="trigger-icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="accordion-content" id="amortization-content">
+                <div class="table-container">
+                    <table class="amortization-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Principal Paid</th>
+                                <th>Interest Paid</th>
+                                <th>Total Payment</th>
+                                <th>Remaining Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="amortization-tbody">
+                            <!-- Injected dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Footer section with branding details and "Built for Digital Heroes" button -->
+        <footer class="app-footer">
+            <div class="footer-branding">
+                <div class="author-info">
+                    <span class="developer-name">Surya Pratap</span>
+                    <span class="divider">•</span>
+                    <a href="mailto:thakursuryapratapsingh482@gmail.com" class="developer-email">thakursuryapratapsingh482@gmail.com</a>
+                </div>
+                <p class="copyright">&copy; 2026 Surya Pratap. All rights reserved.</p>
+            </div>
+            <div class="footer-action">
+                <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="btn-gradient btn-hero">
+                    <span>Built for Digital Heroes</span>
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+            </div>
+        </footer>
+    </div>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
