@@ -1,0 +1,770 @@
+/* ==========================================================================
+   CSS Custom Properties & Design System
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-base: #080911;
+    --bg-surface-glass: rgba(18, 20, 38, 0.55);
+    --bg-card-glass: rgba(26, 29, 54, 0.45);
+    --border-glass: rgba(255, 255, 255, 0.07);
+    --border-glass-active: rgba(99, 102, 241, 0.35);
+    --primary-indigo: #6366f1;
+    --primary-purple: #a855f7;
+    --primary-pink: #ec4899;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --gradient-glow: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+    --gradient-metrics-indigo: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0.03) 100%);
+    --gradient-metrics-purple: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(168, 85, 247, 0.03) 100%);
+    --gradient-metrics-pink: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(236, 72, 153, 0.03) 100%);
+    /* Shadows & Glows */
+    --shadow-sm: 0 2px 8px -1px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    --glow-indigo: 0 0 25px rgba(99, 102, 241, 0.25);
+    --glow-purple: 0 0 25px rgba(168, 85, 247, 0.25);
+    --glow-pink: 0 0 25px rgba(236, 72, 153, 0.25);
+    /* Fonts & Radii */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+    /* Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* ==========================================================================
+   Reset & Core Styles
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.5;
+}
+/* Background Glow Effects */
+.bg-glow {
+    position: absolute;
+    border-radius: var(--radius-full);
+    filter: blur(140px);
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: pulseGlow 12s infinite alternate ease-in-out;
+}
+.bg-glow-1 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--primary-indigo) 0%, rgba(0,0,0,0) 70%);
+    top: -100px;
+    left: -150px;
+}
+.bg-glow-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--primary-purple) 0%, rgba(0,0,0,0) 70%);
+    bottom: 50px;
+    right: -200px;
+    animation-delay: 3s;
+}
+.bg-glow-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--primary-pink) 0%, rgba(0,0,0,0) 70%);
+    top: 40%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    animation-delay: 6s;
+}
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.25; }
+    50% { transform: scale(1.15) translate(30px, -20px); opacity: 0.4; }
+    100% { transform: scale(0.9) translate(-10px, 30px); opacity: 0.2; }
+}
+/* Card Glassmorphism Class */
+.card-glass {
+    background: var(--bg-card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+/* ==========================================================================
+   App Container & Header
+   ========================================================================== */
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    z-index: 1;
+}
+.app-header {
+    text-align: center;
+    margin-bottom: 8px;
+}
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    margin-bottom: 16px;
+}
+.badge-icon {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 0.9rem;
+}
+.badge-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+.app-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--text-primary) 30%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.app-header .subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+/* ==========================================================================
+   Calculator Main Layout Grid
+   ========================================================================== */
+.calculator-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+.panel {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: relative;
+    overflow: hidden;
+}
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.panel-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.icon-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* Action button inside panel */
+.btn-icon-text {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all var(--transition-fast);
+}
+.btn-icon-text:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+/* ==========================================================================
+   Inputs Panel & Dynamic Controls
+   ========================================================================== */
+.emi-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.form-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.form-label-row label {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+/* Input Wrapper inner formatting */
+.input-wrapper-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 2px 8px;
+    transition: all var(--transition-fast);
+}
+.input-wrapper-inner:focus-within {
+    border-color: var(--primary-indigo);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    background: rgba(0, 0, 0, 0.35);
+}
+.input-wrapper-inner span.prefix,
+.input-wrapper-inner span.suffix {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    user-select: none;
+}
+.input-wrapper-inner input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 6px 4px;
+    text-align: right;
+    width: 100px;
+    -moz-appearance: textfield; /* Firefox */
+}
+/* Hide spin buttons Chrome/Safari */
+.input-wrapper-inner input::-webkit-outer-spin-button,
+.input-wrapper-inner input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+/* Sliders Section */
+.slider-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+}
+/* Custom styled Range Inputs */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    outline: none;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+/* Range Track Webkit */
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: transparent;
+}
+/* Range Thumb Webkit */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    background: var(--text-primary);
+    border: 3px solid var(--primary-indigo);
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+    margin-top: -6px; /* offset alignment Chrome */
+    transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+input[type="range"]:active::-webkit-slider-thumb {
+    transform: scale(1.2);
+    background: var(--primary-indigo);
+    border-color: var(--text-primary);
+}
+/* Range Track Firefox */
+input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    background: transparent;
+    border-radius: var(--radius-full);
+}
+/* Range Thumb Firefox */
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    background: var(--text-primary);
+    border: 3px solid var(--primary-indigo);
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+    cursor: pointer;
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+input[type="range"]:active::-moz-range-thumb {
+    transform: scale(1.2);
+    background: var(--primary-indigo);
+}
+/* Highlight track on focus Firefox */
+input[type="range"]::-moz-range-progress {
+    background: var(--gradient-primary);
+    height: 6px;
+    border-radius: var(--radius-full);
+}
+.slider-bounds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+}
+/* Form validation styling */
+.error-msg {
+    display: none;
+    color: #f87171;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 4px;
+    align-items: center;
+    gap: 4px;
+}
+.form-group.has-error .error-msg {
+    display: inline-flex;
+}
+.form-group.has-error .input-wrapper-inner {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+/* ==========================================================================
+   Results Panel & Calculation Cards
+   ========================================================================== */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+.metric-card {
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+}
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+.card-glow-indigo {
+    background: var(--gradient-metrics-indigo);
+}
+.card-glow-indigo::before {
+    background: var(--primary-indigo);
+}
+.card-glow-indigo:hover {
+    box-shadow: var(--glow-indigo);
+    border-color: rgba(99, 102, 241, 0.2);
+}
+.card-glow-purple {
+    background: var(--gradient-metrics-purple);
+}
+.card-glow-purple::before {
+    background: var(--primary-purple);
+}
+.card-glow-purple:hover {
+    box-shadow: var(--glow-purple);
+    border-color: rgba(168, 85, 247, 0.2);
+}
+.card-glow-pink {
+    background: var(--gradient-metrics-pink);
+}
+.card-glow-pink::before {
+    background: var(--primary-pink);
+}
+.card-glow-pink:hover {
+    box-shadow: var(--glow-pink);
+    border-color: rgba(236, 72, 153, 0.2);
+}
+.metric-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+.metric-value {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.metric-trend {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+/* Visualization (Chart & Legend) */
+.visualization-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 24px;
+    margin-top: 8px;
+}
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 180px;
+    margin: 0 auto;
+    aspect-ratio: 1;
+}
+.chart-center-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+.chart-center-label .lbl-top {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.chart-center-label .lbl-bottom {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.legend-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+.dot-principal {
+    background: var(--primary-indigo);
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+}
+.dot-interest {
+    background: var(--primary-purple);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+}
+.legend-details {
+    display: flex;
+    flex-direction: column;
+}
+.legend-name {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.legend-val {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+/* ==========================================================================
+   Amortization Table Section
+   ========================================================================== */
+.amortization-section {
+    width: 100%;
+    overflow: hidden;
+}
+.accordion-trigger {
+    width: 100%;
+    padding: 24px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    outline: none;
+    transition: background-color var(--transition-fast);
+}
+.accordion-trigger:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+.accordion-trigger:focus-visible {
+    background: rgba(255, 255, 255, 0.05);
+}
+.trigger-icon {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: transform var(--transition-normal);
+}
+/* Accordion open states */
+.accordion-trigger[aria-expanded="true"] .trigger-icon {
+    transform: rotate(180deg);
+    color: var(--primary-indigo);
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-slow) ease-in-out;
+}
+.table-container {
+    padding: 0 24px 24px 24px;
+    overflow-x: auto;
+}
+.amortization-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+    min-width: 600px;
+}
+.amortization-table th,
+.amortization-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.amortization-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 16px;
+}
+.amortization-table tbody tr {
+    transition: background var(--transition-fast);
+}
+.amortization-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+.amortization-table tbody td {
+    color: var(--text-primary);
+}
+.amortization-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--primary-indigo);
+}
+.amortization-table tbody tr:last-child td {
+    border-bottom: none;
+}
+/* ==========================================================================
+   Footer Section & Premium Branding
+   ========================================================================== */
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 32px;
+    margin-top: 16px;
+}
+.footer-branding {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.developer-name {
+    color: var(--text-primary);
+}
+.divider {
+    color: var(--text-muted);
+}
+.developer-email {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+.developer-email:hover {
+    color: var(--primary-indigo);
+}
+.copyright {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+/* Built for Digital Heroes Button */
+.btn-gradient {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+.btn-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
+    transition: left var(--transition-slow);
+}
+.btn-gradient:hover::before {
+    left: 100%;
+}
+.btn-gradient:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--glow-purple);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+.btn-gradient:active {
+    transform: translateY(-1px);
+}
+.btn-hero i {
+    transition: transform var(--transition-fast);
+}
+.btn-hero:hover i {
+    transform: translateX(4px);
+}
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 992px) {
+    .calculator-layout {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .app-container {
+        padding: 24px 16px;
+    }
+    .panel {
+        padding: 24px;
+    }
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    .visualization-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        justify-content: center;
+        text-align: center;
+    }
+    .chart-legend {
+        flex-direction: row;
+        justify-content: space-around;
+        text-align: left;
+    }
+    .app-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+}
+@media (max-width: 480px) {
+    .form-label-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .input-wrapper-inner {
+        width: 100%;
+    }
+    .input-wrapper-inner input {
+        flex-grow: 1;
+    }
+    .chart-legend {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-left: 20px;
+    }
+}
